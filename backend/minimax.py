@@ -12,43 +12,97 @@ sol = (
     (2, 4, 6),
 )
 
-def checkWinner(estado):
+def checkWinner(state):
     for a, b, c in sol:
-        if estado[a] == estado[b] == estado[c] != " ":
-            return estado[a]
+        if state[a] == state[b] == state[c] != " ":
+            return state[a]
     return None
 
-def checkTie(estado):
+def checkTie(state):
     result = True
-    if checkWinner(estado) == None:
+    if checkWinner(state) == None:
         for i in range(0, 9):
-            if estado[i] == " ":
+            if state[i] == " ":
                 result = False
     else:
             result = False
     return result
 
-def avaibleMoves(estado):
-    if checkTie(estado) == False:
-        result = []
-        for i in range(0, 9):
-            if estado[i] == " ":
-                result.append(i)
-        return result
-    else: return None
+def makeMove(state, pos: int, sim: str):
+    if state[pos] == " ":
+        res = state
+        res[pos] = sim
+        return res
+    else: return state
 
-def showTablero(estado):
+def availableMoves(state):
+    result = []
+    if checkTie(state) == False:
+        for i in range(0, 9):
+            if state[i] == " ":
+                result.append(i)
+    return result
+
+def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf"), beta = float("inf")):
+
+    #region state Terminal
+    winner = checkWinner(state)
+    if winner is not None:
+        prize = 10 + depth
+        return prize if winner == simIA else -prize
+
+    if checkTie(state):
+        return 0
+    #endregion
+
+    #Profundidad máxima
+    if depth == 0: return 0
+    
+    #region MINIMAX
+    #si juega MAX
+    if isMax:
+        v = float("-inf")
+
+        for move in availableMoves(state):
+            state[move] = simIA
+            v = max(v, minimax(state, False, depth - 1, simP, simIA, alpha, beta))
+            state[move] = " "
+            alpha = max(alpha, v)
+            if beta <= alpha: #si beta <= alpha poda
+                break
+
+    #si juega MIN
+    else:
+        v = float("inf")
+        for move in availableMoves(state):
+            state[move] = simP
+            v = min(v, minimax(state, True, depth - 1, simP, simIA, alpha, beta))
+            state[move] = " "
+            beta = min(beta, v)
+            if beta <= alpha: #si beta <= alpha poda
+                break
+    #endregion
+
+    return v
+
+def showState(state):
     for i in range(0, 9):
-        print(estado[i], end=" ")
+        print(state[i], end=" ")
         if (i + 1) % 3 == 0:
             print("", end="\n")
+    print("", end="\n")
 
 
+
+#region Pruebas
 prueba = ["O", " ", " ",
           " ", "O", "X",
           " ", "X", "O"]
 
-print(checkWinner(prueba))
-print(checkTie(prueba))
-print(avaibleMoves(prueba))
+showState(prueba)
+newstate = makeMove(prueba, 2, "X")
+showState(newstate)
+
+#endregion
+
 
