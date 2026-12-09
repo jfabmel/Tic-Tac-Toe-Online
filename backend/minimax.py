@@ -1,4 +1,4 @@
-sol = (
+winning_comb = (
     # Filas
     (0, 1, 2),
     (3, 4, 5),
@@ -12,8 +12,14 @@ sol = (
     (2, 4, 6),
 )
 
+difficulty = (
+    (0, 3),
+    (1, 6),
+    (2, 9)
+)
+
 def checkWinner(state):
-    for a, b, c in sol:
+    for a, b, c in winning_comb:
         if state[a] == state[b] == state[c] != " ":
             return state[a]
     return None
@@ -38,7 +44,7 @@ def makeMove(state, pos: int, sim: str):
 def availableMoves(state):
     result = []
     if checkTie(state) == False:
-        for i in range(0, 9):
+        for i in {4, 0, 2, 6, 8, 1, 3, 5, 7}: #ordena los movimientos en función de lo prioritarios que sean
             if state[i] == " ":
                 result.append(i)
     return result
@@ -48,7 +54,7 @@ def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf
     #region state Terminal
     winner = checkWinner(state)
     if winner is not None:
-        prize = 10 + depth
+        prize = 100 + depth
         return prize if winner == simIA else -prize
 
     if checkTie(state):
@@ -56,7 +62,7 @@ def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf
     #endregion
 
     #Profundidad máxima
-    if depth == 0: return 0
+    if depth == 0: return open_lines(state, simP, simIA)
     
     #region MINIMAX
     #si juega MAX
@@ -84,6 +90,24 @@ def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf
     #endregion
 
     return v
+
+def open_lines(state, simP = "X", simIA = "O"):
+    score = 0
+
+    for a, b, c in winning_comb:
+        line = (state[a], state[b], state[c])
+        count_ia = line.count(simIA)
+        count_p = line.count(simP)
+
+        if count_p == 0:
+            if count_ia == 2: score +=  10
+            elif count_ia == 1: score +=  1
+
+        elif count_ia == 0:
+            if count_p == 2: score += -10
+            elif count_p == 1: score += -1
+
+    return score
 
 def showState(state):
     for i in range(0, 9):
