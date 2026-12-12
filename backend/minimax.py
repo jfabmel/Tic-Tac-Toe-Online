@@ -1,3 +1,5 @@
+import random
+
 winning_comb = (
     # Filas
     (0, 1, 2),
@@ -12,11 +14,9 @@ winning_comb = (
     (2, 4, 6),
 )
 
-difficulty = (
-    (0, 3),
-    (1, 6),
-    (2, 9)
-)
+dif_depth = (0, 1, 2, 4, 9)
+
+dif_level = 3
 
 def checkWinner(state):
     for a, b, c in winning_comb:
@@ -62,7 +62,7 @@ def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf
     #endregion
 
     #Profundidad máxima
-    if depth == 0: return open_lines(state, simP, simIA)
+    if depth <= 0: return open_lines(state, simP, simIA)
     
     #region MINIMAX
     #si juega MAX
@@ -109,6 +109,35 @@ def open_lines(state, simP = "X", simIA = "O"):
 
     return score
 
+def thinkMove(state, simIA= "O"):
+    moves = availableMoves(state)
+
+    if not moves or checkWinner(state):
+        return None
+
+    simP = "X" if simIA == "O" else "O"
+    depth = dif_depth[dif_level]
+
+    if depth == 0:
+        return random.choice(moves) #modo aleatorio de juego
+
+    if len(moves) == 9:
+        return 4 #si esta vacio el tablero, juega en el centro
+
+
+    best_score = float("-inf")
+    best_move = None
+
+    for move in moves:
+        state[move] = simIA
+        score = minimax(state, False, depth - 1, simP, simIA)
+        state[move] = " "
+        if score > best_score:
+            best_score = score
+            best_move = move
+
+    return best_move
+
 def showState(state):
     for i in range(0, 9):
         print(state[i], end=" ")
@@ -119,14 +148,52 @@ def showState(state):
 
 
 #region Pruebas
-prueba = ["O", " ", " ",
-          " ", "O", "X",
-          " ", "X", "O"]
-
-showState(prueba)
-newstate = makeMove(prueba, 2, "X")
-showState(newstate)
-
+# prueba = ["O", " ", " ",
+#           " ", "O", "X",
+#           " ", "X", "O"]
+#
+# showState(prueba)
+# newstate = makeMove(prueba, 2, "X")
+# showState(newstate)
+#
 #endregion
+
+
+if __name__ == "__main__":
+
+    simIA = "O"
+
+    tstates = [[         #tablero 1: Victoria IA en un movimiento, IA debe ganar
+        "X", " ", " ",
+        "O", " ", "O",
+        "X", " ", "X"
+    ], [                #tablero 2: Victoria Jugador en un movimiento, IA debe bloquear
+        "O", "X", " ",
+        " ", " ", "O",
+        "X", " ", "X",
+    ], [                #tablero 3: Victoria de ambos a un movimiento, IA debe ganar
+        " ", " ", "X",
+        "O", " ", "O",
+        "X", "O", "X"
+    ]]
+
+    print("----Pruebas algoritmo Minimax----")
+    for i in range(0, 3):
+
+        print("\n--Tablero " + (i + 1).__str__() + "--")
+        showState(tstates[i])
+
+        move = thinkMove(tstates[i], simIA)
+        print("Movimiento elegido: " + move.__str__())
+
+        res = makeMove(tstates[i], move, simIA)
+
+        showState(res)
+
+        winner = checkWinner(res)
+        print("Ganador: " + winner.__str__())
+
+
+
 
 
