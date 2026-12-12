@@ -16,7 +16,7 @@ winning_comb = (
 
 dif_depth = (0, 1, 2, 4, 9)
 
-dif_level = 3
+
 
 def checkWinner(state):
     for a, b, c in winning_comb:
@@ -36,7 +36,7 @@ def checkTie(state):
 
 def makeMove(state, pos: int, sim: str):
     if state[pos] == " ":
-        res = state
+        res = state.copy()
         res[pos] = sim
         return res
     else: return state
@@ -44,7 +44,7 @@ def makeMove(state, pos: int, sim: str):
 def availableMoves(state):
     result = []
     if checkTie(state) == False:
-        for i in {4, 0, 2, 6, 8, 1, 3, 5, 7}: #ordena los movimientos en función de lo prioritarios que sean
+        for i in (4, 0, 2, 6, 8, 1, 3, 5, 7): #ordena los movimientos en función de lo prioritarios que sean
             if state[i] == " ":
                 result.append(i)
     return result
@@ -109,7 +109,7 @@ def open_lines(state, simP = "X", simIA = "O"):
 
     return score
 
-def thinkMove(state, simIA= "O"):
+def thinkMove(state, simIA= "O", dif_level = 1):
     moves = availableMoves(state)
 
     if not moves or checkWinner(state):
@@ -158,14 +158,14 @@ def showState(state):
 #
 #endregion
 
-def main():
+def main(): #Pruebas
 
     simIA = "O"
 
     states = [[         #tablero 1: Victoria IA en un movimiento, IA debe ganar
-        "X", " ", " ",
-        "O", " ", "O",
-        "X", " ", "X"
+        "X", "X", " ",
+        " ", " ", "O",
+        "X", " ", "O"
     ], [                #tablero 2: Victoria Jugador en un movimiento, IA debe bloquear
         "O", "X", " ",
         " ", " ", "O",
@@ -175,11 +175,11 @@ def main():
         "O", " ", "O",
         "X", "O", "X"
     ]]
-    i = 1
-    print("----Pruebas algoritmo Minimax----")
-    for state in states:
 
-        print(f"\n--Tablero {i}--")
+    print("----Pruebas algoritmo Minimax----")
+    for idx, state in enumerate(states, start = 1):
+
+        print(f"\n--Tablero {idx}--")
         showState(state)
 
         move = thinkMove(state, simIA)
@@ -191,7 +191,7 @@ def main():
 
         winner = checkWinner(res)
         print(f"Ganador: {winner}")
-        i+=1
+
 
 if __name__ == "__main__":
     main()
