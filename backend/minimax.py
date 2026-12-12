@@ -158,12 +158,11 @@ def showState(state):
 #
 #endregion
 
-
-if __name__ == "__main__":
+def main():
 
     simIA = "O"
 
-    tstates = [[         #tablero 1: Victoria IA en un movimiento, IA debe ganar
+    states = [[         #tablero 1: Victoria IA en un movimiento, IA debe ganar
         "X", " ", " ",
         "O", " ", "O",
         "X", " ", "X"
@@ -176,22 +175,26 @@ if __name__ == "__main__":
         "O", " ", "O",
         "X", "O", "X"
     ]]
-
+    i = 1
     print("----Pruebas algoritmo Minimax----")
-    for i in range(0, 3):
+    for state in states:
 
-        print("\n--Tablero " + (i + 1).__str__() + "--")
-        showState(tstates[i])
+        print(f"\n--Tablero {i}--")
+        showState(state)
 
-        move = thinkMove(tstates[i], simIA)
-        print("Movimiento elegido: " + move.__str__())
+        move = thinkMove(state, simIA)
+        print(f"Movimiento elegido: {move}")
 
-        res = makeMove(tstates[i], move, simIA)
+        res = makeMove(state, move, simIA)
 
         showState(res)
 
         winner = checkWinner(res)
-        print("Ganador: " + winner.__str__())
+        print(f"Ganador: {winner}")
+        i+=1
+
+if __name__ == "__main__":
+    main()
 
 
 
