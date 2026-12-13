@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tres en Raya — IA Minimax</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Tres en Raya</h1>
+            <p class="subtitle">IA con algoritmo Minimax + Poda Alfa-Beta</p>
+        </header>
+
+        <section class="controls" aria-label="Configuración de la partida">
+            <div class="control-group">
+                <label for="difficulty">Dificultad</label>
+                <select id="difficulty">
+                    <option value="0">Muy fácil (Aleatorio)</option>
+                    <option value="1">Fácil</option>
+                    <option value="2">Media</option>
+                    <option value="3">Difícil</option>
+                    <option value="4" selected>Imposible (Minimax completo)</option>
+                </select>
+            </div>
+        </section>
+
+        <p id="status" class="status" role="status" aria-live="polite">Tu turno</p>
+
+        <section id="board" class="board" aria-label="Tablero de tres en raya">
+            <button class="cell" data-index="0" aria-label="Casilla 1"></button>
+            <button class="cell" data-index="1" aria-label="Casilla 2"></button>
+            <button class="cell" data-index="2" aria-label="Casilla 3"></button>
+            <button class="cell" data-index="3" aria-label="Casilla 4"></button>
+            <button class="cell" data-index="4" aria-label="Casilla 5"></button>
+            <button class="cell" data-index="5" aria-label="Casilla 6"></button>
+            <button class="cell" data-index="6" aria-label="Casilla 7"></button>
+            <button class="cell" data-index="7" aria-label="Casilla 8"></button>
+            <button class="cell" data-index="8" aria-label="Casilla 9"></button>
+        </section>
+
+        <div class="legend" aria-label="Símbolos de los jugadores">
+            <span class="legend-item">
+                <span class="symbol-x">X</span> Tú
+            </span>
+            <span class="legend-item">
+                <span class="symbol-o">O</span> IA
+            </span>
+        </div>
+
+        <button id="reset-btn" class="reset-btn" type="button">Reiniciar partida</button>
+    </main>
+    <section class="description">
+        <h2>Sobre este proyecto</h2>
+        <p>
+            El juego clásico del Tres en Raya (o "TicTacToe" en inglés), donde juegas contra una
+            IA que utiliza el algoritmo de busqueda con adversario Minimax con poda Alfa-Beta.
+            Enfréntate a la IA con 4 niveles de dificultad diferentes, desde movimientos totalmente aleatorios
+            y sin sentido hasta razonar teniendo una visión completa de todo lo que ocurre en el tablero
+            y lo que pueda ocurrir.
+        </p>
+        <p>
+            Este proyecto divide la estructura entre Frontend (HTML, CSS y Javascript) y Backend (Python ocn FastAPI), siguiendo una arquitectura Cliente-Servidor.
+        </p>
+    </section>
+</body>
+</html>

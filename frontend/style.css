@@ -1,0 +1,237 @@
+:root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-cell: #334155;
+    --bg-cell-hover: #475569;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-x: #38bdf8;
+    --accent-o: #fb7185;
+    --accent-btn: #6366f1;
+    --accent-btn-hover: #4f46e5;
+    --border-color: #334155;
+    --radius: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 2rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.header {
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.controls {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.control-group {
+    width: 100%;
+    max-width: 240px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.control-group label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.control-group select {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+.control-group select:focus {
+    border-color: var(--accent-btn);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    width: 100%;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.symbol-x {
+    color: var(--accent-x);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.symbol-o {
+    color: var(--accent-o);
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.status {
+    font-size: 1.05rem;
+    font-weight: 600;
+    min-height: 1.5rem;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.board {
+    width: 100%;
+    max-width: 320px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+}
+
+.board.waiting {
+    opacity: 0.75;
+    pointer-events: none;
+}
+
+.cell {
+    aspect-ratio: 1 / 1;
+    background-color: var(--bg-cell);
+    border: none;
+    border-radius: var(--radius);
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    user-select: none;
+}
+
+.cell:hover:not(:disabled) {
+    background-color: var(--bg-cell-hover);
+    transform: translateY(-2px);
+}
+
+.cell:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.cell:disabled {
+    cursor: default;
+}
+
+.cell.cell-x {
+    color: var(--accent-x);
+}
+
+.cell.cell-o {
+    color: var(--accent-o);
+}
+
+.reset-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--accent-btn);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.reset-btn:hover {
+    background-color: var(--accent-btn-hover);
+}
+
+.reset-btn:active {
+    transform: scale(0.98);
+}
+
+.description {
+    width: 100%;
+    max-width: 840px; /* Mismo ancho que .container para que quede alineado */
+    padding: 1.5rem 1.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.description h2 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 400px) {
+    .controls {
+        grid-template-columns: 1fr;
+    }
+
+    .cell {
+        font-size: 2.25rem;
+    }
+}
