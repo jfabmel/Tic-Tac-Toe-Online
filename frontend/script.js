@@ -74,12 +74,33 @@ async function aiMove() {
 
     }catch (error){
         console.error(error);
+
         domStatus.textContent = "No se pudo conectar con el servidor.";
     }finally{
-        isWaiting = false;
-        domBoard.classList.remove("waiting");
+        stopWaiting();
     }
 }
 
+function stopWaiting() {
+    isWaiting = false;
+    domBoard.classList.remove("waiting");
+}
 
+function reset(){
+    board = Array(9).fill(" ");
+    gameOver = false;
+    stopWaiting();
+    domStatus.textContent = "Tu turno";
+    renderBoard();
+}
+
+domCells.forEach((cell) => {
+    cell.addEventListener("click", () => {
+        const pos = Number(cell.dataset.index);
+        cellClick(pos);
+    });
+})
+
+domResetButton.addEventListener("click", reset);
+renderBoard();
 
