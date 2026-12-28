@@ -20,8 +20,11 @@ app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # En producción restringir a tu dominio
-    allow_methods=["*"],
+    allow_origins=[
+        "https://tic-tac-toe-online-frontend-tau.vercel.app",
+        "http://localhost:63342",
+        "http://127.0.0.1:5500",],  # En producción restringir a tu dominio
+    allow_methods=["POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
