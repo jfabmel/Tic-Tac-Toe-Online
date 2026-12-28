@@ -24,7 +24,7 @@ app.add_middleware(
         "https://tic-tac-toe-online-frontend-tau.vercel.app",
         "http://localhost:63342",
         "http://127.0.0.1:5500",],  # En producción restringir a tu dominio
-    allow_methods=["POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 
