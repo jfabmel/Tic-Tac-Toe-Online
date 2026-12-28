@@ -6,6 +6,7 @@ const scores = {p: 0, tie: 0, ia: 0};
 const isLocal = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" || window.location.hostname === "";
 const apiBase = isLocal ? "http://127.0.0.1:8000" : "https://tic-tac-toe-onlie-api.onrender.com";
 const api = `${apiBase}/move`;
+const AI_THINK_DELAY_MS = 750;
 const COLD_START_DELAY_MS = 3200;
 
 //Variables
@@ -86,15 +87,24 @@ async function aiMove(index) {
             };
 
 
-        const [respuesta] = await Promise.all([fetch(api, {
+        const start = performance.now();
+        const respuesta = await fetch(api, {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(paquete),
-        }), delay(1000)]);
+        });
 
         if (!respuesta.ok) throw new Error(`Error en el servidor: ${respuesta.status}`);
 
         const data = await respuesta.json();
+
+        // Pausa natural solo cuando la IA realiza un movimiento
+        if (data.move !== null) {
+            const elapsed = performance.now() - start;
+            if (elapsed < AI_THINK_DELAY_MS) {
+                await delay(AI_THINK_DELAY_MS - elapsed);
+            }
+        }
 
         domStatus.classList.remove("status-waking");
         board = data.board;

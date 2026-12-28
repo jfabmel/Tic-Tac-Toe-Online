@@ -107,6 +107,7 @@ def open_lines(state, simP = "X", simIA = "O"):
     return score
 
 def thinkMove(state, simIA= "O", dif_level = 1):
+    state = state.copy()
     moves = availableMoves(state)
 
     if not moves or checkWinner(state):
@@ -145,17 +146,6 @@ def showState(state):
     print("", end="\n")
 
 
-
-#region Pruebas
-# prueba = ["O", " ", " ",
-#           " ", "O", "X",
-#           " ", "X", "O"]
-#
-# showState(prueba)
-# newstate = makeMove(prueba, 2, "X")
-# showState(newstate)
-#
-#endregion
 
 def main(): #Pruebas
 

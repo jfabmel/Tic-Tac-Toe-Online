@@ -37,7 +37,7 @@
                 <label for="difficulty">Dificultad</label>
                 <select id="difficulty">
                     <option value="0">Muy fácil (Aleatorio)</option>
-                    <option value="1"  selected>Fácil</option>
+                    <option value="1" selected>Fácil</option>
                     <option value="2">Media</option>
                     <option value="3">Difícil</option>
                     <option value="4">Imposible (Minimax completo)</option>
@@ -100,10 +100,11 @@
             descarta ramas innecesarias gracias a la poda Alfa-Beta.
         </p>
         <p>
-            El proyecto sigue una arquitectura <strong>Cliente-Servidor</strong>: una interfaz ligera en
-            <strong>HTML, CSS y JavaScript</strong> se comunica mediante peticiones asíncronas con una API REST
-            desarrollada en <strong>Python con FastAPI</strong>, encargada de validar el estado del tablero y
-            calcular cada movimiento de la IA.
+            El proyecto sigue una arquitectura <strong>Cliente-Servidor</strong> desacoplada: el frontend estático
+            en <strong>HTML, CSS y JavaScript</strong> está desplegado en <strong>Vercel</strong> y se comunica
+            mediante peticiones asíncronas con una API REST desarrollada en <strong>Python con FastAPI</strong>
+            y alojada en <strong>Render</strong>, protegida con políticas CORS y validación de esquemas con Pydantic
+            para verificar el tablero y calcular cada jugada de la IA.
         </p>
         <ul class="tech-stack" aria-label="Tecnologías utilizadas">
             <li class="tech-badge">Python</li>
