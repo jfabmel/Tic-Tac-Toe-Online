@@ -73,7 +73,7 @@ async function aiMove(index) {
         board = data.board;
         if (data.winner === simIA || data.winner === simP) {
         gameOver = true;
-        winningLine = data.winning_line ?? [];
+        wLine = data.w_line ?? [];
         if (data.winner === simIA) {
             scores.ia++;
             domScoreIA.textContent = scores.ia;

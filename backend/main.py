@@ -42,7 +42,7 @@ async def move(req: Request):
         ai_move = mM.thinkMove(req.board, req.simIA, req.difficulty)
         board = mM.makeMove(req.board, ai_move, req.simIA)
         winner = mM.checkWinner(board)
-        is_tie = mM.checkTie(board)
+        is_tie = (winner is None) and mM.checkTie(board)
 
     return Reply(
         move=ai_move,

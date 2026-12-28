@@ -11,6 +11,7 @@
     --accent-btn-hover: #4f46e5;
     --border-color: #334155;
     --radius: 12px;
+    --bg-symbol-opacity: 0.08;
 }
 
 * {
@@ -30,9 +31,42 @@ body {
     align-items: center;
     gap: 1.5rem;
     padding: 1.5rem;
+    position: relative;
+}
+
+.bg-pattern {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-pattern::before {
+    content: "";
+    position: absolute;
+    inset: -160px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%2394a3b8' stroke-width='4.5' stroke-linecap='round'%3E%3Cline x1='27' y1='27' x2='53' y2='53'/%3E%3Cline x1='53' y1='27' x2='27' y2='53'/%3E%3Ccircle cx='120' cy='40' r='14'/%3E%3Ccircle cx='40' cy='120' r='14'/%3E%3Cline x1='107' y1='107' x2='133' y2='133'/%3E%3Cline x1='133' y1='107' x2='107' y2='133'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: var(--bg-symbol-opacity);
+    will-change: transform;
+    animation: bgDriftDiagonal 12s linear infinite;
+}
+
+@keyframes bgDriftDiagonal {
+    0%   { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-160px, 160px, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-pattern::before {
+        animation: none;
+    }
 }
 
 .container {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 420px;
     background-color: var(--bg-card);
@@ -97,26 +131,6 @@ body {
 
 .control-group select:focus {
     border-color: var(--accent-btn);
-}
-
-.legend {
-    display: flex;
-    justify-content: center;
-    gap: 0.85rem;
-    width: 100%;
-}
-
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.35rem 0.9rem;
-    border-radius: 999px;
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-secondary);
 }
 
 .symbol-x {
@@ -254,7 +268,7 @@ body {
     transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
-.reset-btn:hover {
+.reset-btn:hover:not(:disabled) {
     background-color: var(--accent-btn-hover);
 }
 
@@ -268,6 +282,8 @@ body {
 }
 
 .description {
+    position: relative;
+    z-index: 1;
     width: 100%;
     max-width: 560px;
     background-color: var(--bg-card);
