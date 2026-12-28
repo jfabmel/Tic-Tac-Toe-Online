@@ -18,21 +18,19 @@ dif_depth = (0, 1, 2, 4, 9)
 
 
 
-def checkWinner(state):
-    for a, b, c in winning_comb:
+def getWinningLine(state):
+    for comb in winning_comb:
+        a, b, c = comb
         if state[a] == state[b] == state[c] != " ":
-            return state[a]
+            return comb
     return None
 
+def checkWinner(state):
+    line = getWinningLine(state)
+    return state[line[0]] if line else None
+
 def checkTie(state):
-    result = True
-    if checkWinner(state) == None:
-        for i in range(0, 9):
-            if state[i] == " ":
-                result = False
-    else:
-            result = False
-    return result
+    return " " not in state
 
 def makeMove(state, pos: int, sim: str):
     if state[pos] == " ":
@@ -43,10 +41,9 @@ def makeMove(state, pos: int, sim: str):
 
 def availableMoves(state):
     result = []
-    if checkTie(state) == False:
-        for i in (4, 0, 2, 6, 8, 1, 3, 5, 7): #ordena los movimientos en función de lo prioritarios que sean
-            if state[i] == " ":
-                result.append(i)
+    for i in (4, 0, 2, 6, 8, 1, 3, 5, 7): #ordena los movimientos en función de lo prioritarios que sean
+        if state[i] == " ":
+            result.append(i)
     return result
 
 def minimax(state, isMax,depth = 9, simP = "X", simIA = "O", alpha = float("-inf"), beta = float("inf")):
@@ -126,7 +123,7 @@ def thinkMove(state, simIA= "O", dif_level = 1):
 
 
     best_score = float("-inf")
-    best_move = None
+    best_moves = []
 
     for move in moves:
         state[move] = simIA
@@ -134,9 +131,11 @@ def thinkMove(state, simIA= "O", dif_level = 1):
         state[move] = " "
         if score > best_score:
             best_score = score
-            best_move = move
+            best_moves = [move]
+        elif score == best_score:
+            best_moves.append(move)
 
-    return best_move
+    return random.choice(best_moves)
 
 def showState(state):
     for i in range(0, 9):

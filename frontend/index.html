@@ -19,10 +19,10 @@
                 <label for="difficulty">Dificultad</label>
                 <select id="difficulty">
                     <option value="0">Muy fácil (Aleatorio)</option>
-                    <option value="1">Fácil</option>
+                    <option value="1"  selected>Fácil</option>
                     <option value="2">Media</option>
                     <option value="3">Difícil</option>
-                    <option value="4" selected>Imposible (Minimax completo)</option>
+                    <option value="4">Imposible (Minimax completo)</option>
                 </select>
             </div>
         </section>
@@ -41,28 +41,42 @@
             <button class="cell" data-index="8" aria-label="Casilla 9"></button>
         </section>
 
-        <div class="legend" aria-label="Símbolos de los jugadores">
-            <span class="legend-item">
-                <span class="symbol-x">X</span> Tú
-            </span>
-            <span class="legend-item">
-                <span class="symbol-o">O</span> IA
-            </span>
+        <div class="scoreboard" aria-label="Marcador de partidas">
+            <div class="score-box">
+                <span class="score-label"><span class="symbol-x">X</span> Tú</span>
+                <span id="score-p" class="score-value">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Empates</span>
+                <span id="score-tie" class="score-value">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label"><span class="symbol-o">O</span> IA</span>
+                <span id="score-ia" class="score-value">0</span>
+            </div>
         </div>
 
         <button id="reset-btn" class="reset-btn" type="button">Reiniciar partida</button>
     </main>
-    <section class="description">
-        <h2>Sobre este proyecto - (Sigue en desarrollo)</h2>
+        <section class="description" aria-labelledby="about-title">
+        <h2 id="about-title">Sobre este proyecto</h2>
         <p>
-            El juego clásico del Tres en Raya (o "TicTacToe" en inglés), donde juegas contra una
-            IA que utiliza el algoritmo de busqueda con adversario Minimax con poda Alfa-Beta.
-            Enfréntate a la IA con 4 niveles de dificultad diferentes, desde movimientos totalmente aleatorios
-            y sin sentido hasta razonar teniendo una visión completa de todo lo que ocurre en el tablero
-            y lo que pueda ocurrir.
+            Versión web del clásico <strong>Tres en Raya</strong> (<em>Tic-Tac-Toe</em>) en la que te enfrentas
+            a una inteligencia artificial basada en el algoritmo de búsqueda con adversario
+            <strong>Minimax con poda Alfa-Beta</strong>.
         </p>
         <p>
-            Este proyecto divide la estructura entre Frontend (HTML, CSS y Javascript) y Backend (Python ocn FastAPI), siguiendo una arquitectura Cliente-Servidor.
+            Cuenta con <strong>5 niveles de dificultad</strong> regulados por la profundidad de búsqueda del árbol de juego:
+            desde movimientos completamente aleatorios (<em>Muy fácil</em>), pasando por niveles intermedios que evalúan
+            el tablero mediante una función heurística de líneas abiertas, hasta el modo <em>Imposible</em>, donde la IA
+            explora todas las jugadas posibles hasta el final de la partida —siendo matemáticamente invencible— mientras
+            descarta ramas innecesarias gracias a la poda Alfa-Beta.
+        </p>
+        <p>
+            El proyecto sigue una arquitectura <strong>Cliente-Servidor</strong>: una interfaz ligera en
+            <strong>HTML, CSS y JavaScript</strong> se comunica mediante peticiones asíncronas con una API REST
+            desarrollada en <strong>Python con FastAPI</strong>, encargada de validar el estado del tablero y
+            calcular cada movimiento de la IA.
         </p>
     </section>
 </body>

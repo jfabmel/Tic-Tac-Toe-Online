@@ -189,6 +189,57 @@ body {
     color: var(--accent-o);
 }
 
+.cell.cell-winner {
+    background-color: rgba(56, 189, 248, 0.18);
+    box-shadow: inset 0 0 0 2px currentColor, 0 0 14px rgba(56, 189, 248, 0.25);
+    animation: popWinner 0.35s ease forwards;
+}
+
+.cell.cell-o.cell-winner {
+    background-color: rgba(251, 113, 133, 0.18);
+    box-shadow: inset 0 0 0 2px currentColor, 0 0 14px rgba(251, 113, 133, 0.25);
+}
+
+@keyframes popWinner {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 320px;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.5rem 0.4rem;
+    border-radius: 10px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+}
+
+.score-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.score-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
 .reset-btn {
     width: 100%;
     max-width: 320px;
@@ -211,15 +262,30 @@ body {
     transform: scale(0.98);
 }
 
+.reset-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 .description {
     width: 100%;
-    max-width: 840px; /* Mismo ancho que .container para que quede alineado */
+    max-width: 560px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
     padding: 1.5rem 1.75rem;
     color: var(--text-secondary);
     font-size: 0.9rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
 }
 
+.description strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
 .description h2 {
     color: var(--text-primary);
     font-size: 1.1rem;
@@ -234,4 +300,20 @@ body {
     .cell {
         font-size: 2.25rem;
     }
+}
+
+#status.thinking::after {
+    content: "";
+    display: inline-block;
+    width: 1.5em;
+    text-align: left;
+    animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%   { content: ""; }
+    25%  { content: "."; }
+    50%  { content: ".."; }
+    75%  { content: "..."; }
+    100% { content: ""; }
 }
