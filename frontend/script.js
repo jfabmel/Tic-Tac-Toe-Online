@@ -4,7 +4,7 @@ const simP = "X";
 const scores = {p: 0, tie: 0, ia: 0};
 
 const isLocal = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost" || window.location.hostname === "";
-const api = isLocal ? "http://127.0.0.1:8000/move" : "https://tic-tac-toe-onlie-api.onrender.com";
+const api = isLocal ? "http://127.0.0.1:8000/move" : "https://tic-tac-toe-onlie-api.onrender.com/move";
 
 //Variables
 let board = Array(9).fill(" ");
